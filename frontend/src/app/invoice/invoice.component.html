@@ -1,64 +1,77 @@
-<div class="invoice-container">
+<div class="invoice-container" role="main" aria-label="Invoice Details Section">
   <h2>Invoice Details</h2>
 
-  <!-- Export PDF Button placed right below header -->
-  <div *ngIf="invoiceData.length > 0" class="export-section" style="margin: 10px 0;">
+  <!-- Export PDF Button -->
+  <div *ngIf="invoiceData.length > 0" class="export-section" style="margin-bottom: 15px; text-align: right;">
     <button 
       (click)="exportPdfForSelectedRow()" 
-      [disabled]="!selectedInvoice || exporting">
+      [disabled]="!selectedInvoice || exporting"
+      type="button"
+      aria-label="Export PDF for Selected Invoice"
+    >
       {{ exporting ? 'Exporting PDF...' : 'Export PDF for Selected Invoice' }}
     </button>
   </div>
 
-  <div *ngIf="loading" class="loading-message">
-    <div class="spinner"></div> Loading invoice data...
+  <!-- Loading message with spinner -->
+  <div *ngIf="loading" class="loading-message" role="status" aria-live="polite">
+    <span>Loading invoice data...</span>
+    <span class="spinner" aria-hidden="true"></span>
   </div>
 
-  <div *ngIf="error" class="error-message">
+  <!-- Error message with retry -->
+  <div *ngIf="error" class="error-message" role="alert" aria-live="assertive">
     <p>Error: {{ error }}</p>
-    <button (click)="fetchInvoiceDetails()">Retry</button>
+    <button (click)="fetchInvoiceDetails()" type="button" aria-label="Retry loading invoice data">Retry</button>
   </div>
 
-  <div *ngIf="!loading && !error && invoiceData.length === 0" class="no-data-message">
+  <!-- No data message -->
+  <div *ngIf="!loading && !error && invoiceData.length === 0" class="no-data-message" role="alert" aria-live="polite">
     <p>No invoice data found for customer {{ customerNumber }}.</p>
-    <button (click)="fetchInvoiceDetails()">Reload</button>
+    <button (click)="fetchInvoiceDetails()" type="button" aria-label="Reload invoice data">Reload</button>
   </div>
 
-  <div *ngIf="!loading && !error && invoiceData.length > 0" class="invoice-table-wrapper">
-    <table>
+  <!-- Invoice Table -->
+  <div *ngIf="!loading && !error && invoiceData.length > 0" class="invoice-table-wrapper" tabindex="0" aria-label="Invoice Data Table">
+    <table role="table">
       <thead>
-        <tr>
-          <th>Customer No.</th>
-          <th>Document No.</th>
-          <th>Material Desc.</th>
-          <th>Posting Date</th>
-          <th>Sales Order Item</th>
-          <th>Material No.</th>
-          <th>Quantity</th>
-          <th>UoM</th>
-          <th>Net Value</th>
-          <th>Tax Amount</th>
-          <th>Discount Amt.</th>
-          <th>Currency</th>
+        <tr role="row">
+          <th role="columnheader" scope="col">Customer No.</th>
+          <th role="columnheader" scope="col">Document No.</th>
+          <th role="columnheader" scope="col">Material Desc.</th>
+          <th role="columnheader" scope="col">Posting Date</th>
+          <th role="columnheader" scope="col">Sales Order Item</th>
+          <th role="columnheader" scope="col">Material No.</th>
+          <th role="columnheader" scope="col">Quantity</th>
+          <th role="columnheader" scope="col">UoM</th>
+          <th role="columnheader" scope="col">Net Value</th>
+          <th role="columnheader" scope="col">Tax Amount</th>
+          <th role="columnheader" scope="col">Discount Amt.</th>
+          <th role="columnheader" scope="col">Currency</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let invoice of invoiceData"
-            (click)="onRowClick(invoice)"
-            [class.selected]="invoice === selectedInvoice"
-            style="cursor: pointer;">
-          <td>{{ invoice.customerNumber }}</td>
-          <td>{{ invoice.documentNumber }}</td>
-          <td>{{ invoice.materialDescription }}</td>
-          <td>{{ invoice.postingDate }}</td>
-          <td>{{ invoice.salesOrderItem }}</td>
-          <td>{{ invoice.materialNumber }}</td>
-          <td>{{ invoice.quantity }}</td>
-          <td>{{ invoice.unitOfMeasure }}</td>
-          <td>{{ invoice.netValue | number:'1.2-2' }}</td>
-          <td>{{ invoice.taxAmount | number:'1.2-2' }}</td>
-          <td>{{ invoice.discountAmount | number:'1.2-2' }}</td>
-          <td>{{ invoice.currency }}</td>
+        <tr 
+          *ngFor="let invoice of invoiceData"
+          (click)="onRowClick(invoice)"
+          [class.selected]="invoice === selectedInvoice"
+          role="row"
+          tabindex="0"
+          [attr.aria-selected]="invoice === selectedInvoice ? 'true' : 'false'"
+          style="cursor: pointer;">
+          
+          <td role="cell">{{ invoice.customerNumber }}</td>
+          <td role="cell">{{ invoice.documentNumber }}</td>
+          <td role="cell" class="material-desc">{{ invoice.materialDescription }}</td>
+          <td role="cell">{{ invoice.postingDate }}</td>
+          <td role="cell">{{ invoice.salesOrderItem }}</td>
+          <td role="cell">{{ invoice.materialNumber }}</td>
+          <td role="cell">{{ invoice.quantity }}</td>
+          <td role="cell">{{ invoice.unitOfMeasure }}</td>
+          <td role="cell">{{ invoice.netValue | number:'1.2-2' }}</td>
+          <td role="cell">{{ invoice.taxAmount | number:'1.2-2' }}</td>
+          <td role="cell">{{ invoice.discountAmount | number:'1.2-2' }}</td>
+          <td role="cell">{{ invoice.currency }}</td>
         </tr>
       </tbody>
     </table>

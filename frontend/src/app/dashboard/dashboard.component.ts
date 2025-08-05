@@ -11,12 +11,19 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
+
+// dashboard.component.ts
 export class DashboardComponent implements OnInit {
   userId: string | null = null;
+  sidebarCollapsed = false;
 
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.userId = this.route.snapshot.paramMap.get('kunnr');
+  }
+
+  onSidebarToggled(collapsed: boolean): void {
+    this.sidebarCollapsed = collapsed;
   }
 }

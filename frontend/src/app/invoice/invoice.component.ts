@@ -29,6 +29,7 @@ export interface InvoiceItem {
   standalone: true,
   imports: [CommonModule]
 })
+
 export class InvoiceComponent implements OnInit, OnDestroy {
   invoiceData: InvoiceItem[] = [];
   loading: boolean = false;
@@ -58,6 +59,7 @@ export class InvoiceComponent implements OnInit, OnDestroy {
       }
     });
   }
+  
 
   fetchInvoiceDetails(): void {
     if (!this.customerNumber) {

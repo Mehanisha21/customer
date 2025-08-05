@@ -1,26 +1,34 @@
-/* src/app/salesorder/salesorder.component.css */
-
 .sales-order-container {
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  color: #333;
+  padding: 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+  min-height: 100vh;
+}
+
+.sales-order-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: auto;
 }
 
 h2 {
-  color: #333; /* Default text color */
-  margin-bottom: 20px;
-  text-align: center; /* Center the heading */
-  color: #1a73e8; /* A nice blue for the sales order heading */
-  font-size: 2em;
-  font-weight: 600;
+  color: #0d47a1;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2.2em;
+  font-weight: bold;
 }
 
-/* Styles for loading, error, and no data messages */
 .loading-message, .error-message, .no-data-message {
   padding: 15px;
-  margin-bottom: 20px;
-  border-radius: 4px;
+  margin: 20px 0;
+  border-radius: 6px;
   text-align: center;
+  font-size: 1.1em;
 }
 
 .loading-message {
@@ -29,43 +37,14 @@ h2 {
   border: 1px solid #b3d7ff;
 }
 
-.error-message {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-
-.error-message button {
-  margin-top: 10px;
-  padding: 8px 15px;
-  border: none;
-  background-color: #dc3545;
-  color: white;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.9em;
-}
-
-.error-message button:hover {
-  background-color: #c82333;
-}
-
-.no-data-message {
-  background-color: #f8f8f8;
-  color: #666;
-  border: 1px solid #ddd;
-}
-
-/* Spinner for loading state */
 .spinner {
   border: 4px solid rgba(0, 0, 0, 0.1);
-  border-left-color: #1a73e8; /* Match spinner color to heading */
+  border-left-color: #1a73e8;
   border-radius: 50%;
   width: 20px;
   height: 20px;
   animation: spin 1s linear infinite;
   display: inline-block;
-  vertical-align: middle;
   margin-left: 10px;
 }
 
@@ -74,41 +53,32 @@ h2 {
   100% { transform: rotate(360deg); }
 }
 
-/* --- Table specific styles (Copied and adapted from Inquiry) --- */
-.sales-order-table-wrapper { /* Unique class for Sales Order table wrapper */
-  overflow-x: auto; /* Ensures horizontal scrolling for narrow screens */
-  margin-top: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-  border-radius: 8px; /* Rounded corners for the table container */
-  background-color: #fff; /* White background for the table */
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse; /* Collapse borders for a cleaner look */
-  background-color: #fff; /* Ensure table background is white */
+.sales-order-table-wrapper {
+  overflow-x: auto;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  background-color: #fff;
 }
 
 th, td {
-  border: 1px solid #e0e0e0; /* Lighter border color */
-  padding: 12px 15px; /* Ample padding for readability */
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
   text-align: left;
-  white-space: nowrap; /* Prevent content from wrapping in cells */
+  white-space: nowrap;
 }
 
 th {
-  background-color: #f5f5f5; /* Light grey background for headers */
+  background-color: #f1f8ff;
   font-weight: bold;
-  color: #424242; /* Darker grey for header text */
-  text-transform: uppercase; /* Uppercase header text */
-  font-size: 0.85em; /* Slightly smaller font for headers */
+  color: #0d47a1;
+  font-size: 0.9em;
 }
 
 tbody tr:nth-child(even) {
-  background-color: #fafafa; /* Very light grey for even rows (zebra stripping) */
+  background-color: #f9f9f9;
 }
 
 tbody tr:hover {
-  background-color: #e8f0fe; /* Light blue on hover for rows */
-  cursor: pointer; /* Indicate rows are clickable/interactive */
+  background-color: #e3f2fd;
+  cursor: pointer;
 }

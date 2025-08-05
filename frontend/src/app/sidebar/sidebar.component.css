@@ -1,30 +1,218 @@
 .sidebar {
-  width: 220px;
-  background-color: #0d6efd;
-  color: white;
+  width: 260px;
+  background-color: #1e293b;
+  color: #e2e8f0;
   height: 100vh;
-  padding-top: 20px;
+  padding: 20px 15px;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  overflow: visible;
   position: fixed;
-  left: 0;
   top: 0;
+  left: 0;
+  z-index: 100;
 }
 
-.sidebar ul {
+.sidebar.sidebar-collapsed {
+  width: 70px;
+  padding: 20px 10px;
+}
+
+/* Toggle Button */
+.sidebar__toggle {
+  width: 50px;
+  height: 50px;
+  font-size: 1.6rem;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-bottom: 20px;
+  transition: background-color 0.3s;
+}
+
+.sidebar__toggle:hover {
+  background-color: #8791b2;
+}
+
+.toggle-icon {
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sidebar__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Sidebar list */
+.sidebar__list {
   list-style: none;
   padding: 0;
+  margin: 0;
+  flex-grow: 1;
 }
 
-.sidebar li {
-  padding: 15px 20px;
+.sidebar__item {
+  margin-bottom: 16px;
 }
 
-.sidebar a {
-  color: white;
+.sidebar__link {
+  display: flex;
+  align-items: center;
   text-decoration: none;
-  display: block;
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
 }
 
-.sidebar a.active {
-  background-color: #084298;
-  border-radius: 5px;
+/* Sidebar link hover and active styles */
+.sidebar__link:hover,
+.sidebar__link.active {
+  background-color: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.4);
+  text-decoration: none;
+  transform: scale(1.02);
+}
+
+/* Hover effect for sidebar links when sidebar is collapsed */
+.sidebar-collapsed .sidebar__link:hover {
+  background-color: #2563eb !important;
+  color: #fff !important;
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Ensure tooltip does not block pointer events to maintain hover */
+.sidebar__link[title]:hover::after {
+  pointer-events: none;
+}
+
+/* Optional: add transition on background and color for smooth effect */
+.sidebar__link {
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.sidebar__icon {
+  margin-right: 12px;
+  font-size: 1.4rem;
+  width: 26px;
+  text-align: center;
+}
+
+.sidebar-collapsed .sidebar__text {
+  display: none;
+}
+
+/* Tooltip text container (pseudo-element ::after) */
+.sidebar-collapsed .sidebar__link[title]::after {
+  content: attr(title); /* show link name */
+  position: fixed; /* escape overflow clipping */
+  left: 80px;      /* position right to sidebar width (adjust if needed) */
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #2563eb;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* Tooltip arrow (pseudo-element ::before) */
+.sidebar-collapsed .sidebar__link[title]::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 70px; /* a bit left of tooltip text */
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: #2563eb;
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* Show tooltip text and arrow on hover */
+.sidebar-collapsed .sidebar__link[title]:hover::after,
+.sidebar-collapsed .sidebar__link[title]:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+  }
+
+  .sidebar.sidebar-collapsed {
+    width: 100%;
+  }
+
+  .sidebar__toggle {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+  }
+}
+
+/* Push logout to bottom */
+.sidebar__logout {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logout button appearance */
+.logout-btn {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  color: #e2e8f0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  border-radius: 8px;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.logout-btn .sidebar__icon {
+  font-size: 1.3rem;
+  margin-right: 10px;
 }

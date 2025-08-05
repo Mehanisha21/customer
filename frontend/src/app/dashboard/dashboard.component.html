@@ -1,5 +1,9 @@
-<div class="dashboard-container">
-  <app-sidebar [userId]="userId"></app-sidebar>
+<div class="dashboard-container" [class.sidebar-collapsed]="sidebarCollapsed">
+  <app-sidebar
+    [userId]="userId"
+    (sidebarToggled)="onSidebarToggled($event)"
+  ></app-sidebar>
+
   <div class="content">
     <router-outlet></router-outlet>
   </div>

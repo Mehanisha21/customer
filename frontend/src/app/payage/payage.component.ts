@@ -7,7 +7,7 @@ import { finalize } from 'rxjs/operators'; // Add finalize for consistent loadin
 
 // Core Angular modules for standalone components
 import { CommonModule } from '@angular/common'; // Provides *ngIf, *ngFor, DatePipe, CurrencyPipe etc.
-import { JsonPipe } from '@angular/common'; // Added JsonPipe for debugging in HTML if needed
+
 
 @Component({
   selector: 'app-payage',
@@ -15,8 +15,7 @@ import { JsonPipe } from '@angular/common'; // Added JsonPipe for debugging in H
   styleUrls: ['./payage.component.css'],
   standalone: true, // <--- IMPORTANT: This component is a standalone component
   imports: [          // <--- IMPORTANT: All modules/directives/pipes used in the template must be imported here
-    CommonModule,     // Essential for directives like *ngIf, *ngFor and built-in pipes
-    JsonPipe          // Added JsonPipe for debugging in HTML
+    CommonModule,     // Essential for directives like *ngIf, *ngFor and built-in pipes like DatePipe, CurrencyPipe
   ]
 })
 export class PayageComponent implements OnInit, OnDestroy {

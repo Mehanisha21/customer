@@ -1,9 +1,29 @@
 .dashboard-container {
   display: flex;
+  height: 100vh;
+  flex-direction: row;
+  transition: all 0.3s ease;
 }
 
+/* Sidebar open (default) */
+.sidebar {
+  width: 260px;
+  transition: width 0.3s ease;
+}
+
+/* Sidebar collapsed */
+.dashboard-container.sidebar-collapsed .sidebar {
+  width: 70px;
+}
+
+/* Main content shifts based on sidebar width */
 .content {
-  margin-left: 220px;
+  flex-grow: 1;
+  margin-left: 260px;
   padding: 20px;
-  width: 100%;
+  transition: margin-left 0.3s ease;
+}
+
+.dashboard-container.sidebar-collapsed .content {
+  margin-left: 70px;
 }

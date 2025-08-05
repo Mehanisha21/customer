@@ -1,22 +1,43 @@
 <div class="login-container">
-  <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
-    <h2>Login</h2>
-    <input
-      [(ngModel)]="userId"
-      name="userId"
-      placeholder="User ID"
-      required
-    />
-    <input
-      [(ngModel)]="passKey"
-      name="passKey"
-      placeholder="Password"
-      type="password"
-      required
-    />
-    <button type="submit" [disabled]="isSubmitting || loginForm.invalid">
-      {{ isSubmitting ? 'Logging in...' : 'Login' }}
-    </button>
-    <p *ngIf="message" class="message">{{ message }}</p>
-  </form>
+  <div class="login-wrapper">
+    <div class="login-left">
+    </div>
+    <div class="login-right">
+       <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+        <h2>Customer Portal</h2>
+        <p class="subtitle">Secure Login to Continue</p>
+        <p *ngIf="message" class="message">{{ message }}</p>
+        <div class="input-group">
+          <input
+            id="userId"
+            [(ngModel)]="userId"
+            name="userId"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder=" "
+          />
+          <label for="userId">User ID</label>
+        </div>
+
+        <div class="input-group">
+          <input
+            id="passKey"
+            [(ngModel)]="passKey"
+            name="passKey"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder=" "
+          />
+          <label for="passKey">Password</label>
+        </div>
+
+        <button type="submit" [disabled]="isSubmitting || loginForm.invalid">
+          <span *ngIf="!isSubmitting">Login</span>
+          <span *ngIf="isSubmitting">Logging in...</span>
+        </button>
+      </form>
+    </div>
+  </div>
 </div>

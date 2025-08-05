@@ -15,6 +15,7 @@ import { Subject } from 'rxjs';
   styleUrls: ['./inquiry.component.css']
 })
 export class InquiryComponent implements OnInit, OnDestroy {
+  isSidebarOpen = true; 
   kunnr: string | null = null;
   inquiryData: any[] = [];
   loading = true;

@@ -1,24 +1,74 @@
-<nav class="sidebar">
-  <ul>
-    <li><a [routerLink]="['/dashboard', userId]" routerLinkActive="active">🏠 Home</a></li>
+<nav [class.sidebar-collapsed]="isCollapsed" class="sidebar">
+  <div
+    class="sidebar__toggle"
+    (click)="toggleSidebar()"
+    aria-label="Toggle sidebar"
+    role="button"
+    tabindex="0"
+  >
+    <span *ngIf="isCollapsed" class="toggle-icon" aria-hidden="true">&#9776;</span>
+    <span *ngIf="!isCollapsed" class="toggle-icon" aria-hidden="true">&times;</span>
+  </div>
 
-    <li><a [routerLink]="['/dashboard', userId, 'profile']" routerLinkActive="active">🧑 Profile</a></li>
+  <!-- Sidebar content container -->
+  <div class="sidebar__content">
+    <ul class="sidebar__list">
+      <li class="sidebar__item">
+       <a [routerLink]="['/dashboard', userId]" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+          class="sidebar__link"aria-label="Home"[title]="isCollapsed ? 'Home' : ''">
+          <span class="sidebar__icon">🏠</span>
+          <span class="sidebar__text" *ngIf="!isCollapsed">Home</span>
+        </a>
 
-    <!-- Removed Inquiry, Sales Order Data, and List of Delivery from sidebar -->
+      </li>
 
-    <li><a [routerLink]="['/dashboard', userId, 'invoice']" routerLinkActive="active">🧾 Invoice </a></li>
+      <li class="sidebar__item">
+        <a [routerLink]="['/dashboard', userId, 'profile']" routerLinkActive="active"
+           class="sidebar__link"
+           aria-label="Profile"
+           [title]="isCollapsed ? 'Profile' : ''">
+          <span class="sidebar__icon">🧑</span>
+          <span class="sidebar__text" *ngIf="!isCollapsed">Profile</span>
+        </a>
+      </li>
 
-    <li><a [routerLink]="['/dashboard', userId, 'payage']" routerLinkActive="active">🧾 payage Data </a></li>
-  
-  <li>
-      <a [routerLink]="['memo']" routerLinkActive="active">
-        <i class="fas fa-clipboard-list"></i> Credit/Debit Memo </a>
-    </li>
+      <li class="sidebar__item">
+        <a [routerLink]="['/dashboard', userId, 'invoice']" routerLinkActive="active"
+           class="sidebar__link"
+           aria-label="Invoice"
+           [title]="isCollapsed ? 'Invoice' : ''">
+          <span class="sidebar__icon">🧾</span>
+          <span class="sidebar__text" *ngIf="!isCollapsed">Invoice</span>
+        </a>
+      </li>
 
-    
-  <li>
-      <a [routerLink]="['overallsales']" routerLinkActive="active">
-        <i class="fas fa-clipboard-list"></i> overall sales data </a>
-    </li>
-  </ul>
+      <li class="sidebar__item">
+        <a [routerLink]="['/dashboard', userId, 'payage']" routerLinkActive="active"
+           class="sidebar__link"
+           aria-label="Payage Data"
+           [title]="isCollapsed ? 'Payage Data' : ''">
+          <span class="sidebar__icon">💰</span>
+          <span class="sidebar__text" *ngIf="!isCollapsed">Payage Data</span>
+        </a>
+      </li>
+
+      <li class="sidebar__item">
+        <a [routerLink]="['/dashboard', userId, 'memo']" routerLinkActive="active"
+           class="sidebar__link"
+           aria-label="Memo"
+           [title]="isCollapsed ? 'Memo' : ''">
+          <span class="sidebar__icon">📋</span>
+          <span class="sidebar__text" *ngIf="!isCollapsed">Credit/Debit Memo</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Logout at bottom -->
+    <div class="sidebar__logout">
+      <button class="sidebar__link logout-btn" (click)="logout()" aria-label="Logout" [title]="isCollapsed ? 'Logout' : ''">
+        <span class="sidebar__icon">🚪</span>
+        <span class="sidebar__text" *ngIf="!isCollapsed">Logout</span>
+      </button>
+    </div>
+  </div>
 </nav>

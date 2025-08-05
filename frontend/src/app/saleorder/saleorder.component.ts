@@ -5,14 +5,12 @@ import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
 import { SalesOrderService } from './saleorder.service';
 import { finalize, takeUntil, filter } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { JsonPipe } from '@angular/common'; // Import JsonPipe for HTML debugging
 
 @Component({
   selector: 'app-sales-order',
   standalone: true,
   imports: [
-    CommonModule,
-    JsonPipe // Added JsonPipe for debugging in HTML
+    CommonModule
   ],
   templateUrl: './saleorder.component.html',
   styleUrls: ['./saleorder.component.css']

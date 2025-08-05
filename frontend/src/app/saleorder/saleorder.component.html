@@ -5,14 +5,14 @@
     </div>
 
     <div *ngIf="loading; else content">
-      <p>Loading sales order data...</p>
-      <!-- TEMPORARY DEBUG LINE: This will show the raw JSON of salesOrderData -->
-      <pre>Debug salesOrderData: {{ salesOrderData | json }}</pre>
+      <p class="loading-message">
+        Loading sales order data...
+        <span class="spinner"></span>
+      </p>
     </div>
 
     <ng-template #content>
-      <!-- This div will only show if salesOrderData is NOT loading AND has items -->
-      <div *ngIf="salesOrderData && salesOrderData.length > 0; else noData">
+      <div *ngIf="salesOrderData && salesOrderData.length > 0; else noData" class="sales-order-table-wrapper">
         <table>
           <thead>
             <tr>
@@ -51,8 +51,9 @@
         </table>
       </div>
       <ng-template #noData>
-        <p>No sales order data found for this customer.</p>
+        <p class="no-data-message">No sales order data found for this customer.</p>
       </ng-template>
     </ng-template>
   </div>
 </div>
+ 
