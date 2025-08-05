@@ -1,0 +1,190 @@
+/* src/app/overallsales/overallsales.component.css */
+.overall-sales-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.overall-sales-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  /* This is crucial for enabling horizontal scrolling for the table content */
+  overflow-x: auto; /* This makes the entire card horizontally scrollable */
+  /* Optional: You can add a subtle border or background to the scrollbar track */
+  /* For Webkit browsers (Chrome, Safari) */
+  scrollbar-width: thin; /* "auto" or "none" */
+  scrollbar-color: #007bff #f1f1f1; /* thumb color track color */
+}
+
+/* Optional: Custom scrollbar styles for Webkit browsers */
+.overall-sales-card::-webkit-scrollbar {
+  height: 8px; /* Height of horizontal scrollbar */
+}
+
+.overall-sales-card::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Color of the scrollbar track */
+  border-radius: 10px;
+}
+
+.overall-sales-card::-webkit-scrollbar-thumb {
+  background-color: #888; /* Color of the scrollbar thumb */
+  border-radius: 10px;
+  border: 2px solid #f1f1f1; /* Add padding around the thumb */
+}
+
+.overall-sales-card::-webkit-scrollbar-thumb:hover {
+  background: #555; /* Color of the scrollbar thumb on hover */
+}
+
+
+.overall-sales-header {
+  background-color: #007bff; /* A nice blue color */
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  border-bottom: 1px solid #0056b3;
+  /* Add min-width to the header to match the table's min-width */
+  /* This ensures the header expands to the full width of the scrollable content */
+  min-width: 1600px; /* <--- Set this to the SAME value as your table's min-width */
+  box-sizing: border-box; /* Include padding in the width calculation */
+}
+
+.overall-sales-header h2 {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+p {
+  padding: 15px 20px;
+  text-align: center;
+  color: #555;
+}
+
+.loading-indicator, .error-message {
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.loading-indicator {
+  background-color: #e6f7ff;
+  color: #0056b3;
+  border: 1px solid #91d5ff;
+}
+
+.error-message {
+  background-color: #ffe6e6;
+  color: #c00;
+  border: 1px solid #ff7875;
+}
+
+table {
+  width: 100%; /* Keep 100% to fill available space first */
+  /* Set a minimum width for the table to ensure all columns have enough space */
+  /* This value should match the min-width of .overall-sales-header */
+  min-width: 1800px; /* <--- Ensure this matches the header's min-width */
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 12px 10px; /* Reduced horizontal padding for more space */
+  text-align: left;
+  vertical-align: top;
+}
+
+table th {
+  background-color: #f8f8f8;
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap; /* Ensures headers stay on a single line */
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+/* Optional: You can set specific min-widths for critical columns if needed */
+/* Example:
+table th:nth-child(1) { min-width: 100px; } // Sales Doc.
+table th:nth-child(2) { min-width: 120px; } // Order Date
+table th:nth-child(3) { min-width: 100px; } // Order Type
+table th:nth-child(4) { min-width: 120px; } // Customer No.
+table th:nth-child(5) { min-width: 150px; } // Customer Name
+table th:nth-child(6) { min-width: 150px; } // Material No.
+table th:nth-child(7) { min-width: 150px; } // Material Desc.
+table th:nth-child(8) { min-width: 80px; }  // Quantity
+table th:nth-child(9) { min-width: 100px; } // Net Value
+table th:nth-child(10) { min-width: 80px; } // Currency
+table th:nth-child(11) { min-width: 60px; } // Unit
+table th:nth-child(12) { min-width: 100px; } // Sales Org.
+table th:nth-child(13) { min-width: 120px; } // Dist. Channel
+table th:nth-child(14) { min-width: 80px; }  // Division
+*/
+
+table tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+  background-color: #e0e0e0;
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .overall-sales-card {
+    margin: 10px;
+    overflow-x: hidden; /* Disable horizontal scroll for mobile, use block display for cells */
+  }
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  table tr {
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+  table td {
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+  }
+  table td:before {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: bold;
+    color: #555;
+  }
+  /* Ensure these are uncommented and correctly mapped in your HTML */
+  /*
+  table td:nth-of-type(1):before { content: "Sales Doc."; }
+  table td:nth-of-type(2):before { content: "Order Date"; }
+  table td:nth-of-type(3):before { content: "Order Type"; }
+  table td:nth-of-type(4):before { content: "Customer No."; }
+  table td:nth-of-type(5):before { content: "Customer Name"; }
+  table td:nth-of-type(6):before { content: "Material No."; }
+  table td:nth-of-type(7):before { content: "Material Desc."; }
+  table td:nth-of-type(8):before { content: "Quantity"; }
+  table td:nth-of-type(9):before { content: "Net Value"; }
+  table td:nth-of-type(10):before { content: "Currency"; }
+  table td:nth-of-type(11):before { content: "Unit"; }
+  table td:nth-of-type(12):before { content: "Sales Org."; }
+  table td:nth-of-type(13):before { content: "Dist. Channel"; }
+  table td:nth-of-type(14):before { content: "Division"; }
+  */
+}

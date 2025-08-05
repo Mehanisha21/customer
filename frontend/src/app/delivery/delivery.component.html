@@ -1,0 +1,69 @@
+<div class="delivery-container">
+  <h2>Delivery List for Customer: {{ customerNumber }}</h2>
+
+  <div *ngIf="isLoading" class="loading-message">
+    <p>Loading delivery data...</p>
+    <div class="spinner"></div> </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p>Error: {{ errorMessage }}</p>
+    <button (click)="loadDeliveryData()">Retry</button> </div>
+
+  <div *ngIf="!isLoading && deliveryData.length === 0 && !errorMessage" class="no-data-message">
+    <p>No delivery data found for this customer, or data not yet loaded.</p>
+    <button *ngIf="!errorMessage" (click)="loadDeliveryData()">Load Data</button>
+  </div>
+
+  <div *ngIf="deliveryData.length > 0" class="delivery-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Delivery No.</th>
+          <th>Creation Date</th>
+          <th>Creation Time</th>
+          <th>Shipping Point</th>
+          <th>Delivery Type</th>
+          <th>Delivery Date</th>
+          <th>Goods Issue Date</th>
+          <th>Loading Date</th>
+          <th>Picking Date</th>
+          <th>Doc. Cat.</th>
+          <th>Delivery Priority</th>
+          <th>Shipping Cond.</th>
+          <th>Loading Time</th>
+          <th>Item No.</th>
+          <th>Material No.</th>
+          <th>Delivery Qty</th>
+          <th>UoM</th>
+          <th>Storage Loc.</th>
+          <th>Net Price</th>
+          <th>Currency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of deliveryData">
+          <td>{{ item.Vbeln }}</td>
+          <td>{{ item.Erdat }}</td>
+          <td>{{ item.Erzet }}</td>
+          <td>{{ item.Vstel }}</td>
+          <td>{{ item.Lfart }}</td>
+          <td>{{ item.Lfdat }}</td>
+          <td>{{ item.Wadat }}</td>
+          <td>{{ item.Lddat }}</td>
+          <td>{{ item.Kodat }}</td>
+          <td>{{ item.Vbtyp }}</td>
+          <td>{{ item.Lprio }}</td>
+          <td>{{ item.Vsbed }}</td>
+          <td>{{ item.Lfuhr }}</td>
+          <td>{{ item.Posnr }}</td>
+          <td>{{ item.Matnr }}</td>
+          <td>{{ item.Lfimg }}</td>
+          <td>{{ item.Vrkme }}</td>
+          <td>{{ item.Lgort }}</td>
+          <td>{{ item.Netpr }}</td>
+          <td>{{ item.Waerk }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

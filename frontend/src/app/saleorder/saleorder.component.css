@@ -1,0 +1,114 @@
+/* src/app/salesorder/salesorder.component.css */
+
+.sales-order-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+h2 {
+  color: #333; /* Default text color */
+  margin-bottom: 20px;
+  text-align: center; /* Center the heading */
+  color: #1a73e8; /* A nice blue for the sales order heading */
+  font-size: 2em;
+  font-weight: 600;
+}
+
+/* Styles for loading, error, and no data messages */
+.loading-message, .error-message, .no-data-message {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.loading-message {
+  background-color: #e7f3fe;
+  color: #007bff;
+  border: 1px solid #b3d7ff;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.error-message button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.error-message button:hover {
+  background-color: #c82333;
+}
+
+.no-data-message {
+  background-color: #f8f8f8;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+/* Spinner for loading state */
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: #1a73e8; /* Match spinner color to heading */
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Table specific styles (Copied and adapted from Inquiry) --- */
+.sales-order-table-wrapper { /* Unique class for Sales Order table wrapper */
+  overflow-x: auto; /* Ensures horizontal scrolling for narrow screens */
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  border-radius: 8px; /* Rounded corners for the table container */
+  background-color: #fff; /* White background for the table */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* Collapse borders for a cleaner look */
+  background-color: #fff; /* Ensure table background is white */
+}
+
+th, td {
+  border: 1px solid #e0e0e0; /* Lighter border color */
+  padding: 12px 15px; /* Ample padding for readability */
+  text-align: left;
+  white-space: nowrap; /* Prevent content from wrapping in cells */
+}
+
+th {
+  background-color: #f5f5f5; /* Light grey background for headers */
+  font-weight: bold;
+  color: #424242; /* Darker grey for header text */
+  text-transform: uppercase; /* Uppercase header text */
+  font-size: 0.85em; /* Slightly smaller font for headers */
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fafafa; /* Very light grey for even rows (zebra stripping) */
+}
+
+tbody tr:hover {
+  background-color: #e8f0fe; /* Light blue on hover for rows */
+  cursor: pointer; /* Indicate rows are clickable/interactive */
+}

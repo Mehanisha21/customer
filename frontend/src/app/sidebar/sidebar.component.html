@@ -1,0 +1,24 @@
+<nav class="sidebar">
+  <ul>
+    <li><a [routerLink]="['/dashboard', userId]" routerLinkActive="active">🏠 Home</a></li>
+
+    <li><a [routerLink]="['/dashboard', userId, 'profile']" routerLinkActive="active">🧑 Profile</a></li>
+
+    <!-- Removed Inquiry, Sales Order Data, and List of Delivery from sidebar -->
+
+    <li><a [routerLink]="['/dashboard', userId, 'invoice']" routerLinkActive="active">🧾 Invoice </a></li>
+
+    <li><a [routerLink]="['/dashboard', userId, 'payage']" routerLinkActive="active">🧾 payage Data </a></li>
+  
+  <li>
+      <a [routerLink]="['memo']" routerLinkActive="active">
+        <i class="fas fa-clipboard-list"></i> Credit/Debit Memo </a>
+    </li>
+
+    
+  <li>
+      <a [routerLink]="['overallsales']" routerLinkActive="active">
+        <i class="fas fa-clipboard-list"></i> overall sales data </a>
+    </li>
+  </ul>
+</nav>

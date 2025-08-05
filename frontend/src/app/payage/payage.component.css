@@ -1,0 +1,99 @@
+/* Container styling */
+.payage-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(44,62,80,0.08);
+    padding: 32px 32px 24px 32px;
+}
+
+/* Heading Styling */
+.payage-title {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #24425c;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    justify-content: center;
+}
+
+/* Table Styling */
+.payage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: #f9fafb;
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(80, 80, 130, .08);
+}
+
+.payage-table thead {
+    background: #325d9e;
+    color: #fff;
+}
+
+/* Center align headers and add soft vertical separator lines */
+.payage-table th {
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.3); /* Soft white vertical line */
+    padding: 14px 12px;
+    font-size: 1rem;
+}
+.payage-table th:last-child {
+    border-right: none;
+}
+
+/* Center align table data and add soft vertical separator lines */
+.payage-table td {
+    color: #354052;
+    text-align: center;
+    border-right: 1px solid #e9e9e9;  /* Subtle gray vertical line */
+    padding: 14px 12px;
+    font-size: 1rem;
+}
+.payage-table tbody tr td:last-child {
+    border-right: none;
+}
+
+.payage-table tbody tr {
+    border-bottom: 1px solid #e9e9e9;
+    transition: background 0.2s;
+}
+
+.payage-table tbody tr:nth-child(even) {
+    background: #f2f6fc;
+}
+
+.payage-table tbody tr:hover {
+    background: #e5effa;
+}
+
+.status-overdue {
+    color: #e67300;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media(max-width: 800px) {
+    .payage-container {
+        padding: 12px;
+        max-width: 100%;
+    }
+    .payage-title {
+        font-size: 1.1rem;
+    }
+    .payage-table th,
+    .payage-table td {
+        font-size: 0.93rem;
+        padding: 10px 6px;
+    }
+}

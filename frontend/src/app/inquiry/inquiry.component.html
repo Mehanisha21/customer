@@ -1,0 +1,52 @@
+<div class="inquiry-container">
+  <h2>Inquiry Data</h2>
+
+  <div class="conversion-rates-wrapper">
+    <div class="conversion-rates-scroller">
+      <span>1 EUR = 100.62 Indian Rupee • </span>
+      <span>1 USD = 86.74 Indian Rupee • </span>
+      <span>1 INR = 0.012 United States Dollar • </span>
+      <span>1 EUR = 100.62 Indian Rupee • </span>
+      <span>1 USD = 86.74 Indian Rupee • </span>
+      <span>1 INR = 0.012 United States Dollar • </span>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">
+    <p>Loading inquiry data...</p>
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p>Error: {{ errorMessage }}</p>
+    <button (click)="loadInquiryData()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && inquiryData.length === 0 && !errorMessage" class="no-data-message">
+    <p>No inquiry data found for this customer.</p>
+  </div>
+
+  <div *ngIf="inquiryData.length > 0" class="inquiry-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Document No.</th>
+          <th>Document Date</th>
+          <th>Binding Period</th>
+          <th>Customer No.</th>
+          <th>Material Desc.</th>
+          <th>Net Value</th>
+          <th>Currency</th>
+          <th>Order Qty</th>
+          <th>UoM</th>
+          <th>Position No.</th>
+          <th>Order Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of inquiryData">
+          <td>{{ item.Vbeln }}</td>           <td>{{ item.Erdat }}</td>           <td>{{ item.Angdt }}</td>           <td>{{ item.Kunnr }}</td>           <td>{{ item.Arktx }}</td>           <td>{{ item.Netwr }}</td>           <td>{{ item.Waerk }}</td>           <td>{{ item.Kwmeng }}</td>          <td>{{ item.Vrkme }}</td>           <td>{{ item.Posnr }}</td>           <td>{{ item.Auart }}</td>           </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

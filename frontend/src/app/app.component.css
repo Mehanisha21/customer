@@ -1,0 +1,45 @@
+/* In your global stylesheet (e.g., src/styles.css) */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* Ensures body takes full height */
+  width: 100%;  /* Ensures body takes full width initially */
+  overflow-x: hidden; /* <--- THIS IS CRITICAL: Prevents horizontal scroll for the whole page */
+  box-sizing: border-box; /* Good practice for consistent sizing */
+}
+
+/* Adjust your main content wrapper to correctly interact with the sidebar */
+/* This assumes your main layout structure is similar to:
+<div class="app-container">
+  <div class="sidebar">...</div>  <div class="main-content">     <router-outlet></router-outlet> </div>
+</div>
+*/
+
+.app-container {
+    display: flex; /* Use flexbox for robust sidebar + content layout */
+    min-height: 100vh; /* Ensure container covers the full viewport height */
+}
+
+.sidebar {
+    width: 250px; /* Adjust to your actual sidebar's fixed width */
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+    /* Add any other sidebar styles like background, position fixed/sticky */
+}
+
+.main-content {
+    flex-grow: 1; /* Allows main content to take all remaining horizontal space */
+    overflow-x: hidden; /* Prevent this specific content area from causing global overflow */
+    padding: 20px; /* Example padding around your component content if desired */
+    box-sizing: border-box;
+}
+
+/* If your layout does NOT use flexbox/grid for your main layout (less common in modern Angular), you might use: */
+/*
+.main-content {
+    margin-left: 250px; // Assuming your sidebar width
+    width: calc(100% - 250px); // This calculates the width to fill remaining space
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+*/

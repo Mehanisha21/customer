@@ -1,0 +1,72 @@
+<!-- src/app/memo/memo.component.html -->
+
+<div class="memo-container">
+  <h2>📝 Credit/Debit Memo for User ID: {{ userId }}</h2>
+ <div class="scroll-arrow-controls">
+    <button class="scroll-arrow" (click)="scrollLeft()">&lt;</button>
+  <div class="memo-table-wrapper">
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-message">
+      <p>Loading credit/debit memo data...</p>
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="errorMessage" class="error-message">
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!isLoading && !errorMessage">
+      <ng-container *ngIf="memoData.length > 0; else noData">
+        <table class="memo-table">
+          <thead>
+            <tr>
+              <th style="width:7%;">Doc. No.</th>
+              <th style="width:8%;">Doc. Type</th>
+              <th style="width:6.5%;">Doc. Cat.</th>
+              <th style="width:10%;">Doc. Date</th>
+              <th style="width:8.5%;">SD Doc. Cat.</th>
+              <th style="width:8%; text-align:right;">Net Value</th>
+              <th style="width:6%;">Currency</th>
+              <th style="width:7%;">Item No.</th>
+              <th style="width:12%;">Material No.</th>
+              <th style="width:10.5%;">Doc. Condition</th>
+           
+              <th style="width:9.5%;">Creation Time</th>
+              <th style="width:10%;">Creation Date</th>
+              <th style="width:7%;">Sales Org.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of memoData">
+              <td style="width:7%; text-align:left;">{{ item.Vbeln }}</td>
+              <td style="width:8%; text-align:center;">{{ item.Fkart }}</td>
+              <td style="width:6.5%; text-align:center;">{{ item.Fktyp }}</td>
+              <td style="width:10%; text-align:center;">{{ item.Fkdat | date:'mediumDate' }}</td>
+              <td style="width:8.5%; text-align:center;">{{ item.Vbtyp }}</td>
+              <td style="width:8%; text-align:right;">{{ item.Netwr }}</td>
+              <td style="width:6%; text-align:center;">{{ item.Waerk }}</td>
+              <td style="width:7%; text-align:center;">{{ item.Posnr }}</td>
+              <td style="width:12%; text-align:left;">{{ item.Matnr }}</td>
+              <td style="width:10.5%; text-align:left;">{{ item.Knumv }}</td>
+             
+              <td style="width:9.5%; text-align:center;">{{ item.Erzet }}</td>
+              <td style="width:10%; text-align:center;">{{ item.Erdat | date:'mediumDate' }}</td>
+              <td style="width:7%; text-align:center;">{{ item.Vkorg }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </ng-container>
+
+      <!-- No Data Template -->
+      <ng-template #noData>
+        <div class="no-data-message">
+          <p>No credit/debit memo data found for this user.</p>
+        </div>
+      </ng-template>
+    </div>
+
+  </div>
+</div>

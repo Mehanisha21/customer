@@ -1,0 +1,51 @@
+<div class="payage-container">
+  <div class="payage-title">
+    🧾 Payage Details for User ID: {{ userId }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <p>Loading payage data...</p>
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+    <ng-container *ngIf="payageData.length > 0; else noData">
+      <table class="payage-table">
+        <thead>
+          <tr>
+            <th>Document No.</th>
+            <th>Document Date</th>
+            <th>Due Date</th>
+            <th>Net Value</th>
+            <th>Currency</th>
+            <th>Aging</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of payageData">
+            <td>{{ item.Vbeln }}</td>
+            <td>{{ item.Fkdat | date:'mediumDate' }}</td>
+            <td>{{ item.DueDate | date:'mediumDate' }}</td>
+            <td>{{ item.Netwr }} {{ item.Waerk }}</td>
+            <td>{{ item.Waerk }}</td>
+            <td>{{ item.Aging }}</td>
+          <td [ngClass]="{'status-overdue': (item.Status || '').toLowerCase().includes('overdue')}">
+  {{ item.Status }}
+</td>
+
+          </tr>
+        </tbody>
+      </table>
+    </ng-container>
+    <ng-template #noData>
+      <div class="no-data-message">
+        <p>No payage data found for this user.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

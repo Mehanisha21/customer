@@ -1,0 +1,59 @@
+<div class="profile-container" *ngIf="profileData">
+  <div class="profile-card">
+
+    <div class="profile-header">
+      <div class="header-background"></div>
+      <div class="profile-picture">
+       <img src="./images/profile.jpg">
+      </div>
+    </div>
+
+    <div class="user-info">
+      <h3>{{ profileData?.Name1 }}</h3>
+    </div>
+
+    <div class="details-section">
+
+      <div class="detail-item">
+        <label>Name</label>
+        <div class="detail-box">
+          <span class="icon">👤</span>
+          <p>{{ profileData?.Name1 }}</p>
+        </div>
+      </div>
+      
+      <div class="detail-item">
+        <label>Address</label>
+        <div class="detail-box">
+          <span class="icon">🏠</span>
+          <p>{{ profileData?.Stras }}</p>
+        </div>
+      </div>
+
+    <div class="detail-item">
+        <label>City</label>
+        <div class="detail-box">
+          <span class="icon">📧</span>
+          <p>{{ profileData?.Ort01 }}</p>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <label>Country</label>
+        <div class="detail-box">
+          <span class="icon">🌍</span>
+          <p>{{ profileData?.Land1 }}</p>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <label>Pincode</label>
+        <div class="detail-box">
+          <span class="icon">📍</span>
+          <p>{{ profileData?.Pstlz }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

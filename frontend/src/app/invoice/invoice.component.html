@@ -1,0 +1,66 @@
+<div class="invoice-container">
+  <h2>Invoice Details</h2>
+
+  <!-- Export PDF Button placed right below header -->
+  <div *ngIf="invoiceData.length > 0" class="export-section" style="margin: 10px 0;">
+    <button 
+      (click)="exportPdfForSelectedRow()" 
+      [disabled]="!selectedInvoice || exporting">
+      {{ exporting ? 'Exporting PDF...' : 'Export PDF for Selected Invoice' }}
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">
+    <div class="spinner"></div> Loading invoice data...
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <p>Error: {{ error }}</p>
+    <button (click)="fetchInvoiceDetails()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && invoiceData.length === 0" class="no-data-message">
+    <p>No invoice data found for customer {{ customerNumber }}.</p>
+    <button (click)="fetchInvoiceDetails()">Reload</button>
+  </div>
+
+  <div *ngIf="!loading && !error && invoiceData.length > 0" class="invoice-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer No.</th>
+          <th>Document No.</th>
+          <th>Material Desc.</th>
+          <th>Posting Date</th>
+          <th>Sales Order Item</th>
+          <th>Material No.</th>
+          <th>Quantity</th>
+          <th>UoM</th>
+          <th>Net Value</th>
+          <th>Tax Amount</th>
+          <th>Discount Amt.</th>
+          <th>Currency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let invoice of invoiceData"
+            (click)="onRowClick(invoice)"
+            [class.selected]="invoice === selectedInvoice"
+            style="cursor: pointer;">
+          <td>{{ invoice.customerNumber }}</td>
+          <td>{{ invoice.documentNumber }}</td>
+          <td>{{ invoice.materialDescription }}</td>
+          <td>{{ invoice.postingDate }}</td>
+          <td>{{ invoice.salesOrderItem }}</td>
+          <td>{{ invoice.materialNumber }}</td>
+          <td>{{ invoice.quantity }}</td>
+          <td>{{ invoice.unitOfMeasure }}</td>
+          <td>{{ invoice.netValue | number:'1.2-2' }}</td>
+          <td>{{ invoice.taxAmount | number:'1.2-2' }}</td>
+          <td>{{ invoice.discountAmount | number:'1.2-2' }}</td>
+          <td>{{ invoice.currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

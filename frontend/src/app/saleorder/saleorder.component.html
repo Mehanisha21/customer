@@ -1,0 +1,58 @@
+<div class="sales-order-container">
+  <div class="sales-order-card">
+    <div class="sales-order-header">
+      <h2>Sales Order Data</h2>
+    </div>
+
+    <div *ngIf="loading; else content">
+      <p>Loading sales order data...</p>
+      <!-- TEMPORARY DEBUG LINE: This will show the raw JSON of salesOrderData -->
+      <pre>Debug salesOrderData: {{ salesOrderData | json }}</pre>
+    </div>
+
+    <ng-template #content>
+      <!-- This div will only show if salesOrderData is NOT loading AND has items -->
+      <div *ngIf="salesOrderData && salesOrderData.length > 0; else noData">
+        <table>
+          <thead>
+            <tr>
+              <th>Document No.</th>
+              <th>Order Type</th>
+              <th>Date</th>
+              <th>Sales Org.</th>
+              <th>Dist. Channel</th>
+              <th>Division</th>
+              <th>Material Description</th>
+              <th>Material No.</th>
+              <th>Net Value</th>
+              <th>Item Cat.</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Customer No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of salesOrderData">
+              <td>{{ item.Vbeln }}</td>
+              <td>{{ item.Auart }}</td>
+              <td>{{ item.Erdat }}</td>
+              <td>{{ item.Vkorg }}</td>
+              <td>{{ item.Vtweg }}</td>
+              <td>{{ item.Spart }}</td>
+              <td>{{ item.Arktx }}</td>
+              <td>{{ item.Matnr }}</td>
+              <td>{{ item.Netwr }} {{ item.Waerk }}</td>
+              <td>{{ item.Pstyv }}</td>
+              <td>{{ item.Kwmeng }}</td>
+              <td>{{ item.Vrkme }}</td>
+              <td>{{ item.Kunnr }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noData>
+        <p>No sales order data found for this customer.</p>
+      </ng-template>
+    </ng-template>
+  </div>
+</div>
